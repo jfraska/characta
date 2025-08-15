@@ -1,29 +1,30 @@
 version: "3"
 
 services:
-  web:
-    container_name: web
-    build:
-      context: .
-      dockerfile: ./apps/web/Dockerfile
-    restart: always
+  postgres:
+    image: bitnami/mongodb:latest
+    container_name: characta_mongodb
+    restart: unless-stopped
     ports:
-      - 3000:3000
-    networks:
-      - app_network
-  api:
-    container_name: api
-    build:
-      context: .
-      dockerfile: ./apps/api/Dockerfile
-    restart: always
+      - "${DATABASE_PORT}:${DATABASE_PORT}"
+    volumes:
+      - mongodb_data:/bitnami/mongodb
+    environment:
+      ALLOW_EMPTY_PASSWORD: yes
+      MONGODB_PORT_NUMBER: ${DATABASE_PORT}
+      MONGODB_DATABASE: ${DATABASE_NAME}
+  minio:
+    image: bitnami/minio:latest
+    container_name: characta_minio
+    restart: unless-stopped
     ports:
-      - 3001:3001
-    networks:
-      - app_network
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_BROWSER : on
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASS}
 
-# Define a network, which allows containers to communicate
-# with each other, by using their container name as a hostname
-networks:
-  app_network:
-    external: true
+volumes:
+  minio_data:
+  mongodb_data:

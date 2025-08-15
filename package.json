@@ -1,23 +1,30 @@
 {
-  "name": "with-docker",
+  "name": "AI",
   "version": "0.0.0",
   "private": true,
+  "workspaces": [
+        "packages/*",
+        "ui",
+        "components",
+        "server"
+    ],
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean",
     "dev": "turbo run dev",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "lint": "turbo run lint",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "ui": "pnpm --filter @repo/components ui"
   },
   "dependencies": {},
   "devDependencies": {
+    "@repo/components": "workspace:*",
     "prettier": "^3.2.5",
     "turbo": "^2.5.4"
   },
   "engines": {
-    "node": ">=14.0.0",
-    "npm": ">=7.0.0"
+    "node": ">=14.0.0"
   },
   "packageManager": "pnpm@10.11.0"
 }

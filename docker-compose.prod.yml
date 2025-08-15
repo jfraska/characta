@@ -1,0 +1,56 @@
+version: "3"
+
+networks:
+  characta-prod:
+
+services:
+  web:
+    container_name: ${APP_NAME}_prod_ui
+    build:
+      context: .
+      dockerfile: ./packages/ui/Dockerfile
+    restart: always
+    ports:
+      - 3000:3000
+    networks:
+      - characta-prod
+  api:
+    container_name: ${APP_NAME}_prod_server
+    build:
+      context: .
+      dockerfile: ./packages/server/Dockerfile
+    restart: always
+    ports:
+      - 3001:3001
+    networks:
+      - characta-prod
+  postgres:
+    image: bitnami/mongodb:latest
+    container_name: ${APP_NAME}_prod_mongodb
+    restart: unless-stopped
+    volumes:
+      - mongodb_data:/bitnami/mongodb
+    environment:
+      MONGODB_ROOT_USER: ${DATABASE_USER}
+      MONGODB_ROOT_PASSWORD: ${DATABASE_PASS}
+      MONGODB_DATABASE: ${DATABASE_NAME}
+    networks:
+      - characta-prod
+  minio:
+    image: bitnami/minio:latest
+    container_name: ${APP_NAME}_prod_minio
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/bitnami/minio
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASS}
+    networks:
+      - characta-prod
+
+volumes:
+  minio_data:
+  mongodb_data:
