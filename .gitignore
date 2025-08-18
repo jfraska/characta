@@ -14,6 +14,10 @@
 ## pnpm
 .pnpm-store/
 
+# next.js
+.next/
+**/.next/
+
 ## build
 **/dist
 **/build
