@@ -5,10 +5,10 @@ networks:
 
 services:
   web:
-    container_name: ${APP_NAME}_prod_ui
+    container_name: ${APP_NAME}_prod_web
     build:
       context: .
-      dockerfile: ./packages/ui/Dockerfile
+      dockerfile: ./apps/web/Dockerfile
     restart: always
     ports:
       - 3000:3000
@@ -18,7 +18,7 @@ services:
     container_name: ${APP_NAME}_prod_server
     build:
       context: .
-      dockerfile: ./packages/server/Dockerfile
+      dockerfile: ./apps/server/Dockerfile
     restart: always
     ports:
       - 3001:3001

@@ -1,12 +1,10 @@
 {
-  "name": "AI",
+  "name": "characta",
   "version": "0.0.0",
   "private": true,
   "workspaces": [
-        "packages/*",
-        "ui",
-        "components",
-        "server"
+      "apps/*",
+      "packages/*"
     ],
   "scripts": {
     "build": "turbo run build",
@@ -15,11 +13,12 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "ui": "pnpm --filter @repo/components ui"
+    "web": "pnpm --filter=web",
+    "server": "pnpm --filter=server",
+    "repo/ui": "pnpm --filter @repo/ui"
   },
   "dependencies": {},
   "devDependencies": {
-    "@repo/components": "workspace:*",
     "prettier": "^3.2.5",
     "turbo": "^2.5.4"
   },
